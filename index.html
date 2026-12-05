@@ -1851,7 +1851,7 @@
                                     if (allZero) return ' 0';
                                     const k = accKeys[c.dataIndex];
                                     if (isMyrAcc(k)) return ` RM${Number(balObj[k].toFixed(2)).toLocaleString()} (≈ NT$ ${twdVals[c.dataIndex].toLocaleString()})`;
-                                    return ` NT$ ${Math.round(balObj[k]).toLocaleString()}`;
+                                    return ` ${Math.round(balObj[k]).toLocaleString()}`;
                                 }
                             }
                         }
@@ -1867,7 +1867,7 @@
             let mainStr = '';
             if (isMyr) {
                 mainStr = showHomeMyrAsTwd
-                    ? `NT$ ${twdVals[i].toLocaleString()}`
+                    ? `${twdVals[i].toLocaleString()}`
                     : `RM ${Number(balObj[k].toFixed(2)).toLocaleString()}`;
             } else {
                 mainStr = `NT$ ${Math.round(balObj[k]).toLocaleString()}`;
