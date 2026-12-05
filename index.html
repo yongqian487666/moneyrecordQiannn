@@ -104,11 +104,12 @@
         .chart-container { position: relative; height: 220px; width: 100%; display: flex; justify-content: center; align-items: center; margin-top: 4px; }
         .pie-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-top: 18px; text-align: left; padding: 12px 14px; background: rgba(255, 255, 255, 0.55); border-radius: 14px; border: 1px solid var(--card-border); }
         body.dark-mode .pie-legend { background: rgba(0, 0, 0, 0.18); }
-        .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: bold; color: var(--text-main); }
+        .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: bold; color: var(--text-main); padding: 3px 4px; border-radius: 8px; transition: background-color 0.15s; }
+        .legend-item.clickable { cursor: pointer; }
+        .legend-item.clickable:active { background: rgba(110, 193, 242, 0.2); }
         .legend-left { display: flex; align-items: center; gap: 7px; }
         .legend-color { width: 11px; height: 11px; border-radius: 4px; display: inline-block; flex-shrink: 0; }
-        .legend-right { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
-        .legend-sub-twd { font-size: 10.5px; color: var(--text-light); font-weight: bold; }
+        .legend-right { display: flex; align-items: center; justify-content: flex-end; line-height: 1.2; }
 
         .daily-summary-card { background: var(--card-strong); border: 1.5px solid var(--card-border); border-radius: 14px; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--card-shadow); font-weight: bold; flex-shrink: 0; }
         .daily-summary-date { font-size: 14px; color: var(--text-main); }
@@ -220,7 +221,8 @@
         body.dark-mode .ratio-cat-row { background: rgba(0, 0, 0, 0.22); }
         .ratio-cat-row:active { transform: scale(0.98); border-color: var(--accent); }
         .ratio-cat-left { display: flex; align-items: center; gap: 10px; }
-        .ratio-cat-emoji { width: 32px; height: 32px; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 17px; background: rgba(123, 202, 245, 0.18); flex-shrink: 0; }
+        .ratio-cat-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; justify-content: center; align-items: center; background: rgba(123, 202, 245, 0.18); color: var(--accent); flex-shrink: 0; }
+        .ratio-cat-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .ratio-cat-name { font-size: 14.5px; font-weight: 900; color: var(--text-main); }
         .ratio-cat-right { display: flex; align-items: center; gap: 10px; text-align: right; }
         .ratio-cat-pct { font-size: 14px; font-weight: 900; padding: 2px 8px; border-radius: 8px; background: rgba(123, 202, 245, 0.2); color: #2b86c5; }
@@ -270,7 +272,6 @@
         .settings-card button { background: var(--accent); color: white; border: none; padding: 9px 16px; border-radius: 10px; font-size: 13.5px; cursor: pointer; font-weight: bold; transition: 0.2s; white-space: nowrap; }
         .settings-card button:active { transform: scale(0.95); }
         .settings-title { font-size: 15.5px; font-weight: bold; }
-        .settings-sub { font-size: 12px; color: var(--text-light); font-weight: bold; margin-top: 3px; }
 
         .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--nav-bg); border-top: 1.5px solid var(--card-border); display: flex; justify-content: space-around; align-items: center; padding: 10px 0; padding-bottom: calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 20px rgba(100, 175, 225, 0.14); border-radius: 24px 24px 0 0; z-index: 100; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
         .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: bold; color: var(--text-light); cursor: pointer; }
@@ -330,18 +331,18 @@
         .modal-date-btn:active { background: rgba(0,0,0,0.06); }
         .modal-date-display { font-size: 15px; font-weight: bold; color: var(--text-main); cursor: pointer; padding: 4px 10px; letter-spacing: 0.5px; }
 
-        .acc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 1px; }
-        .acc-grid-item { padding: 10px 4px; border-radius: 12px; border: 1.5px solid var(--border-color); background: rgba(255,255,255,0.7); color: var(--text-light); font-size: 13px; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s ease; white-space: nowrap; }
+        .acc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 1px; }
+        .acc-grid-item { padding: 11px 4px; border-radius: 12px; border: 1.5px solid var(--border-color); background: rgba(255,255,255,0.7); color: var(--text-light); font-size: 13px; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s ease; white-space: nowrap; }
         body.dark-mode .acc-grid-item { background: transparent; }
         .acc-grid-item.active { border-color: var(--accent); background: rgba(110, 193, 242, 0.22); color: #2b86c5; }
         body.dark-mode .acc-grid-item.active { color: var(--accent); }
 
-        .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 1px; }
+        .category-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 1px; }
         .category-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
-        .cat-item { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 4px; border-radius: 14px; border: 1.5px solid var(--border-color); background: rgba(255,255,255,0.7); color: var(--text-light); cursor: pointer; transition: 0.2s ease; gap: 4px; }
+        .cat-item { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 4px; border-radius: 14px; border: 1.5px solid var(--border-color); background: rgba(255,255,255,0.7); color: var(--text-light); cursor: pointer; transition: 0.2s ease; gap: 5px; }
         body.dark-mode .cat-item { background: transparent; }
-        .cat-item .cat-emoji { font-size: 20px; line-height: 1.1; }
-        .cat-item span { font-size: 12px; font-weight: bold; white-space: nowrap; }
+        .cat-item svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .cat-item span { font-size: 11px; font-weight: bold; white-space: nowrap; }
         .cat-item.active { border-color: var(--accent); background: rgba(110, 193, 242, 0.22); color: #2b86c5; }
         body.dark-mode .cat-item.active { color: var(--accent); }
 
@@ -445,7 +446,7 @@
 
 <!-- 滿版紙感星星背景圖 -->
 <div class="bg-layer">
-    <img src="bg.png?v=2" class="bg-decor" alt="">
+    <img src="bg.png?v=2" class="bg-decor" alt="" onerror="this.style.display='none'">
 </div>
 
 <div class="loader-overlay" id="loading"><div class="loader-icon">&#10054;</div></div>
@@ -492,7 +493,7 @@
                     </svg>
                 </button>
             </div>
-            <div class="fx-hint-badge" id="home-fx-badge">1 MYR ≈ 7.25 TWD</div>
+            <div class="fx-hint-badge" id="home-fx-badge">1 MYR ≈ 7.20 TWD</div>
             <div class="chart-container"><canvas id="myChart"></canvas></div>
             <div class="pie-legend" id="pie-legend"></div>
         </div>
@@ -618,12 +619,12 @@
             </div>
             <div class="account-card">
                 <div class="account-card-name">馬銀行 (MYR)</div>
-                <div class="account-card-value" style="color: #f3a656;" id="acc-maybank-val">0</div>
+                <div class="account-card-value" style="color: #f3a656;" id="acc-maybank-val">RM 0</div>
                 <div class="account-card-sub" id="acc-maybank-twd">≈ NT$ 0</div>
             </div>
             <div class="account-card">
                 <div class="account-card-name">儲蓄 (MYR)</div>
-                <div class="account-card-value" style="color: #5cc498;" id="acc-saving-val">0</div>
+                <div class="account-card-value" style="color: #5cc498;" id="acc-saving-val">RM 0</div>
                 <div class="account-card-sub" id="acc-saving-twd">≈ NT$ 0</div>
             </div>
             <div class="account-card" style="grid-column: span 2;">
@@ -634,18 +635,6 @@
         <div class="action-buttons" style="margin-top: 0; margin-bottom: 20px;">
             <button class="btn-cancel" onclick="openAdjustHistoryModal()">查看校正記錄</button>
             <button class="btn-submit" onclick="openBalanceModal()">進行餘額校正</button>
-        </div>
-
-        <div class="settings-section-title">匯率換算 (MYR ⇄ TWD)</div>
-        <div class="settings-card">
-            <div>
-                <div class="settings-title" id="settings-fx-display">1 MYR = 7.25 TWD</div>
-                <div class="settings-sub" id="settings-fx-time">預設匯率 · 可即時更新或自訂</div>
-            </div>
-            <div style="display:flex; gap:8px;">
-                <button onclick="openFxModal()" style="background:#dceefa; color:var(--text-main);">自訂</button>
-                <button onclick="fetchLiveFxRate(true)">更新</button>
-            </div>
         </div>
 
         <div class="settings-section-title">一般設定</div>
@@ -734,7 +723,7 @@
     <div class="nav-item" id="nav-ledger" onclick="switchPage('ledger')"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg><span>查帳</span></div>
     <div style="flex: 1; display: flex; justify-content: center; align-items: center;"><div class="nav-add" onclick="openModal()">+</div></div>
     <div class="nav-item" id="nav-details" onclick="switchPage('details')"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>明細</span></div>
-    <div class="nav-item" id="nav-settings" onclick="switchPage('settings')"><svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5-0.38,1.03-0.7,1.62-0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.43-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg><span>設置</span></div>
+    <div class="nav-item" id="nav-settings" onclick="switchPage('settings')"><svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.43-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg><span>設置</span></div>
 </nav>
 
 <!-- 單日消費紀錄視窗 -->
@@ -886,21 +875,6 @@
     </div>
 </div>
 
-<!-- 自訂匯率視窗 -->
-<div class="custom-prompt" id="fx-modal" onclick="closeFxModal()">
-    <div class="prompt-content" onclick="event.stopPropagation()">
-        <h3>設定馬幣匯率 (MYR → TWD)</h3>
-        <p style="font-size: 13px; color: var(--text-light); margin-bottom: 14px;">輸入 1 馬幣 (MYR) 等於多少新台幣 (TWD)</p>
-        <div class="form-group" style="margin-bottom: 18px;">
-            <input type="number" id="fx-rate-input" step="0.0001" inputmode="decimal" placeholder="例如 7.25">
-        </div>
-        <div class="prompt-actions">
-            <button class="prompt-cancel" onclick="closeFxModal()">取消</button>
-            <button class="prompt-ok" onclick="saveCustomFxRate()">儲存匯率</button>
-        </div>
-    </div>
-</div>
-
 <div class="modal" id="adjust-history-modal">
     <div class="modal-content">
         <h3 style="margin-bottom: 20px; font-weight: bold; text-align: center;">戶口修改記錄</h3>
@@ -934,43 +908,41 @@
     const accKeys = ['post', 'cash', 'maybank', 'saving', 'easycard'];
     const accNames = { post: '郵局', cash: '現金', maybank: '馬銀行', saving: '儲蓄', easycard: '悠游卡' };
     const accCurrencies = { post: 'TWD', cash: 'TWD', maybank: 'MYR', saving: 'MYR', easycard: 'TWD' };
-    const accColors = ['#7bcaf5', '#ffb6c1', '#f6c28b', '#8ce0b8', '#b8c0ff'];
+    const accColors = ['#7bcaf5', '#ffb6c1', '#f39c12', '#2ecc71', '#b8c0ff'];
     const weekDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
-    // 你的支出與收入類別
+    // 你的專屬支出與收入類別
     const expenseCategories = [
-        { name: '吃', emoji: '🍚', color: '#e65c72' },
-        { name: '喝', emoji: '🧋', color: '#eb8f47' },
-        { name: '玩', emoji: '🎠', color: '#f3b749' },
-        { name: '交通', emoji: '🚗', color: '#5a94f0' },
-        { name: '購物', emoji: '🛍️', color: '#e16eb8' },
-        { name: '學習', emoji: '📖', color: '#4794a8' },
-        { name: '繳費', emoji: '💰', color: '#9c78eb' },
-        { name: '生活', emoji: '🛁', color: '#61d095' },
-        { name: '其他', emoji: '➖', color: '#a8b0b8' }
+        { name: '早午晚餐', color: '#e65c72', svg: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
+        { name: '自煮', color: '#f3b749', svg: '<path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/>' },
+        { name: '零食', color: '#eb8f47', svg: '<path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/>' },
+        { name: '日常用品', color: '#4794a8', svg: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>' },
+        { name: '購物', color: '#61d095', svg: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
+        { name: '交通', color: '#5a94f0', svg: '<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>' },
+        { name: '日常費用', color: '#9c78eb', svg: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>' },
+        { name: '行政費', color: '#e16eb8', svg: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>' },
+        { name: '其他', color: '#a8b0b8', svg: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>' },
+        { name: '旅行', color: '#45b7d1', svg: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>' }
     ];
     const incomeCategories = [
-        { name: '生活費', emoji: '🌱', color: '#61d095' },
-        { name: '工讀費', emoji: '🧰', color: '#5a94f0' },
-        { name: '獎學金', emoji: '📝', color: '#f3b749' },
-        { name: '中獎', emoji: '❤️‍🔥', color: '#e65c72' },
-        { name: '退款', emoji: '👻', color: '#9c78eb' },
-        { name: '報銷', emoji: '🧾', color: '#4794a8' },
-        { name: '其他', emoji: '➕', color: '#a8b0b8' }
+        { name: '薪水', color: '#5a94f0', svg: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>' },
+        { name: '交易', color: '#61d095', svg: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>' },
+        { name: '生活費', color: '#f3b749', svg: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>' },
+        { name: '其他', color: '#a8b0b8', svg: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>' }
     ];
+    const transferIconSvg = '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>';
 
-    // 匯率狀態 (1 MYR -> TWD)
-    let myrToTwdRate = parseFloat(localStorage.getItem('pure_money_fx_myr_twd')) || 7.25;
-    let fxUpdatedLabel = localStorage.getItem('pure_money_fx_label') || '預設匯率';
+    // 匯率狀態 (每次開啟自動更新，離線沿用快取)
+    let myrToTwdRate = parseFloat(localStorage.getItem('pure_money_fx_myr_twd')) || parseFloat(localStorage.getItem('pure_money_fx')) || 7.2;
 
-    let selectedCategory = '吃', currentType = 'expense', currentPage = 'home';
+    let selectedCategory = '早午晚餐', currentType = 'expense', currentPage = 'home';
     let myPieChart = null, myLedgerChart = null;
     let ledgerChartType = 'line', ledgerFlowType = 'expense', ledgerRangeDays = 30;
     let detailsRangeDays = 1, detailsFilterType = 'all';
     let editingTxId = null, targetDeleteId = null, bubbleTimer = null;
     let viewingDate = new Date(), txModalDate = new Date(), calDate = new Date(), calendarTarget = 'main';
     let miniCalMonthDate = new Date(viewingDate.getFullYear(), viewingDate.getMonth(), 1);
-    let db = JSON.parse(localStorage.getItem('pure_money_db')) || { transactions: [] };
+    let showHomeMyrAsTwd = false;
 
     let isBalanceVisible = false;
     let latestTotalBalance = 0;
@@ -981,6 +953,63 @@
 
     let activeCatModalCategory = null;
     let activeCatModalFlowType = 'expense';
+
+    // 帳戶與類別相容標準化（確保匯入舊資料時馬銀行/儲蓄數字與你的類別完全正確）
+    function normalizeAccKey(acc) {
+        if (acc === 'savings') return 'saving';
+        return accKeys.includes(acc) ? acc : 'cash';
+    }
+    const legacyCategoryMap = {
+        expense: {
+            '吃': '早午晚餐', '喝': '零食', '玩': '旅行', '學習': '行政費', '繳費': '日常費用', '生活': '日常用品'
+        },
+        income: {
+            '工讀費': '薪水', '獎學金': '交易', '中獎': '交易', '退款': '交易', '報銷': '交易'
+        }
+    };
+    function normalizeCategoryName(cat, type) {
+        if (type === 'transfer') return '轉帳';
+        if (!cat) return '其他';
+        const validList = type === 'income' ? incomeCategories : expenseCategories;
+        if (validList.some(c => c.name === cat)) return cat;
+        const mapped = (legacyCategoryMap[type] || {})[cat];
+        if (mapped && validList.some(c => c.name === mapped)) return mapped;
+        return validList.some(c => c.name === cat) ? cat : '其他';
+    }
+    function normalizeTransaction(rawTx) {
+        const tx = { ...rawTx };
+        if (tx.singleAcc) tx.singleAcc = normalizeAccKey(tx.singleAcc);
+        if (tx.fromAcc) tx.fromAcc = normalizeAccKey(tx.fromAcc);
+        if (tx.toAcc) tx.toAcc = normalizeAccKey(tx.toAcc);
+
+        // 關鍵修正：若匯入的資料來自舊版（amount 存的是台幣，originalMyr 才是實際馬幣），將馬幣帳戶的 amount 還原為實際 MYR
+        if (tx.type === 'adjust') {
+            if (isMyrAcc(tx.singleAcc)) {
+                if (tx.originalMyr != null) tx.amount = Number(tx.originalMyr);
+                if (tx.prevOriginalMyr != null) tx.prevAmount = Number(tx.prevOriginalMyr);
+            }
+            delete tx.originalMyr;
+            delete tx.prevOriginalMyr;
+        } else if (tx.type === 'expense' || tx.type === 'income') {
+            tx.category = normalizeCategoryName(tx.category, tx.type);
+            if (isMyrAcc(tx.singleAcc) && tx.originalMyr != null) {
+                tx.amount = Number(tx.originalMyr);
+            }
+            delete tx.originalMyr;
+        } else if (tx.type === 'transfer') {
+            tx.category = '轉帳';
+            if (isMyrAcc(tx.fromAcc) && tx.originalMyr != null) {
+                tx.amount = Number(tx.originalMyr);
+            }
+            delete tx.originalMyr;
+        }
+        return tx;
+    }
+
+    let rawDb = JSON.parse(localStorage.getItem('pure_money_db')) || { transactions: [] };
+    let db = {
+        transactions: Array.isArray(rawDb.transactions) ? rawDb.transactions.map(normalizeTransaction) : []
+    };
 
     // 1. 左上角依時間自動顯示早安 / 午安 / 晚安
     function updateGreetingByTime() {
@@ -993,7 +1022,7 @@
         if (el) el.innerText = text;
     }
 
-    // 匯率換算與即時抓取
+    // 匯率換算與每次開啟自動更新
     function isMyrAcc(accKey) {
         return accCurrencies[accKey] === 'MYR';
     }
@@ -1008,57 +1037,27 @@
         return toTwdAmount(tx.amount, tx.singleAcc);
     }
     function updateFxDisplayLabels() {
-        const rateStr = myrToTwdRate.toFixed(2);
         const homeBadge = document.getElementById('home-fx-badge');
-        const setTitle = document.getElementById('settings-fx-display');
-        const setSub = document.getElementById('settings-fx-time');
-        if (homeBadge) homeBadge.innerText = `1 MYR ≈ ${rateStr} TWD`;
-        if (setTitle) setTitle.innerText = `1 MYR = ${myrToTwdRate.toFixed(4)} TWD`;
-        if (setSub) setSub.innerText = fxUpdatedLabel;
+        if (homeBadge) homeBadge.innerText = `1 MYR ≈ ${myrToTwdRate.toFixed(2)} TWD`;
     }
-    async function fetchLiveFxRate(notify = false) {
+    async function fetchLiveFxRate() {
         try {
             const res = await fetch('https://open.er-api.com/v6/latest/MYR');
             const data = await res.json();
             if (data && data.rates && typeof data.rates.TWD === 'number') {
                 myrToTwdRate = data.rates.TWD;
-                const now = new Date();
-                fxUpdatedLabel = `即時匯率 · ${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} 更新`;
                 localStorage.setItem('pure_money_fx_myr_twd', String(myrToTwdRate));
-                localStorage.setItem('pure_money_fx_label', fxUpdatedLabel);
+                localStorage.setItem('pure_money_fx', String(myrToTwdRate));
                 updateFxDisplayLabels();
                 renderApp();
-                if (notify) showAlert(`匯率已更新：1 MYR = ${myrToTwdRate.toFixed(4)} TWD`);
-                return;
             }
         } catch (e) {
-            console.warn('無法取得即時匯率，沿用快取匯率', e);
+            console.warn('離線狀態，沿用快取匯率', e);
         }
-        updateFxDisplayLabels();
-        if (notify) showAlert(`目前離線或無法連線，沿用匯率 1 MYR = ${myrToTwdRate.toFixed(4)} TWD`);
     }
-    function openFxModal() {
-        document.getElementById('fx-rate-input').value = myrToTwdRate;
-        document.getElementById('fx-modal').classList.add('show');
-        trackModal(true);
-    }
-    function closeFxModal() {
-        const mod = document.getElementById('fx-modal');
-        if (!mod.classList.contains('show')) return;
-        mod.classList.remove('show');
-        trackModal(false);
-    }
-    function saveCustomFxRate() {
-        const val = parseFloat(document.getElementById('fx-rate-input').value);
-        if (!val || val <= 0) { showAlert('請輸入大於 0 的正確匯率喔！'); return; }
-        myrToTwdRate = val;
-        fxUpdatedLabel = '手動設定匯率';
-        localStorage.setItem('pure_money_fx_myr_twd', String(myrToTwdRate));
-        localStorage.setItem('pure_money_fx_label', fxUpdatedLabel);
-        closeFxModal();
-        updateFxDisplayLabels();
+    function toggleHomeMyrCurrency() {
+        showHomeMyrAsTwd = !showHomeMyrAsTwd;
         renderApp();
-        showAlert(`已更新匯率：1 MYR = ${myrToTwdRate.toFixed(4)} TWD`);
     }
 
     let ipState = {
@@ -1235,7 +1234,10 @@
 
     function getCategoryObj(catName, type) {
         const list = type === 'income' ? incomeCategories : expenseCategories;
-        return list.find(c => c.name === catName) || expenseCategories.find(c => c.name === catName) || incomeCategories.find(c => c.name === catName) || { name: '其他', emoji: type === 'income' ? '➕' : '➖', color: '#a8b0b8' };
+        return list.find(c => c.name === catName) || expenseCategories.find(c => c.name === catName) || incomeCategories.find(c => c.name === catName) || expenseCategories[8];
+    }
+    function getCategorySvg(catName, type) {
+        return type === 'transfer' ? transferIconSvg : getCategoryObj(catName, type).svg;
     }
 
     function renderTotalBalanceDisplay() {
@@ -1340,7 +1342,7 @@
             else if (tx.type === 'transfer') trSum += twdVal;
 
             const isMyr = tx.type === 'transfer' ? isMyrAcc(tx.fromAcc) : isMyrAcc(tx.singleAcc);
-            const curPrefix = isMyr ? 'RM ' : '$';
+            const curPrefix = isMyr ? 'RM' : '$';
             const labelText = tx.note ? `${tx.category || '其他'}・${tx.note}` : (tx.type === 'transfer' ? '轉帳' : (tx.category || '其他'));
             let amtDisplay = `${curPrefix}${tx.amount.toLocaleString()}`, amtCls = 'tr';
             if (tx.type === 'expense') { amtDisplay = `-${curPrefix}${tx.amount.toLocaleString()}`; amtCls = 'exp'; }
@@ -1492,7 +1494,6 @@
         if (!activeCatModalCategory) return;
         const rangeInfo = getLedgerRangeInfo();
         const isInc = activeCatModalFlowType === 'income';
-        const catObj = getCategoryObj(activeCatModalCategory, activeCatModalFlowType);
 
         let list = db.transactions.filter(t =>
             t.type === activeCatModalFlowType &&
@@ -1503,7 +1504,7 @@
         list = applyFilterAndSort(list, null, 'cat-detail-sort', '');
 
         const totalAmt = Math.round(list.reduce((s, t) => s + getTxTwdAmount(t), 0));
-        document.getElementById('cat-detail-title').innerText = `${catObj.emoji} ${activeCatModalCategory}（${rangeInfo.labelPrefix}）`;
+        document.getElementById('cat-detail-title').innerText = `${activeCatModalCategory}（${rangeInfo.labelPrefix}）`;
         document.getElementById('cat-detail-sub').innerText = `共 ${list.length} 筆${isInc ? '收入' : '支出'}`;
 
         const totEl = document.getElementById('cat-detail-total');
@@ -1535,7 +1536,7 @@
             const safeCat = String(catName).replace(/'/g, "\\'");
             return `<div class="ratio-cat-row" onclick="openCatDetailModal('${safeCat}', '${flowType}')">
                 <div class="ratio-cat-left">
-                    <div class="ratio-cat-emoji">${catObj.emoji}</div>
+                    <div class="ratio-cat-icon" style="color: ${catObj.color};"><svg viewBox="0 0 24 24">${catObj.svg}</svg></div>
                     <span class="ratio-cat-name">${catName}</span>
                 </div>
                 <div class="ratio-cat-right">
@@ -1552,16 +1553,14 @@
         if (!lbl) return;
         if (currentType === 'transfer') {
             const fAcc = document.getElementById('tx-from-acc').value || 'post';
-            const tAcc = document.getElementById('tx-to-acc').value || 'cash';
-            const fCur = accCurrencies[fAcc], tCur = accCurrencies[tAcc];
-            if (fCur !== tCur) {
-                lbl.innerText = `轉出金額 (${fCur}，依 1 MYR = ${myrToTwdRate.toFixed(2)} TWD 自動換算入帳)`;
-            } else {
-                lbl.innerText = `金額 (${fCur})`;
-            }
+            const fCur = accCurrencies[fAcc] || 'TWD';
+            lbl.innerText = `金額 (${fCur})`;
+            lbl.style.color = fCur === 'MYR' ? '#f39c12' : '';
         } else {
             const acc = document.getElementById('tx-single-acc').value || 'cash';
-            lbl.innerText = `金額 (${accCurrencies[acc] || 'TWD'})`;
+            const cur = accCurrencies[acc] || 'TWD';
+            lbl.innerText = `金額 (${cur})`;
+            lbl.style.color = cur === 'MYR' ? '#f39c12' : '';
         }
     }
 
@@ -1572,8 +1571,7 @@
         accKeys.forEach(key => {
             const div = document.createElement('div');
             div.className = 'acc-grid-item' + (currentAcc === key ? ' active' : '');
-            const curSuffix = accCurrencies[key] === 'MYR' ? ' (MYR)' : '';
-            div.innerText = `${accNames[key]}${curSuffix}`;
+            div.innerText = accNames[key];
             div.onclick = () => {
                 document.getElementById('tx-single-acc').value = key;
                 renderAccountGrid();
@@ -1594,7 +1592,7 @@
         list.forEach(cat => {
             const div = document.createElement('div');
             div.className = 'cat-item' + (selectedCategory === cat.name ? ' active' : '');
-            div.innerHTML = `<div class="cat-emoji">${cat.emoji}</div><span>${cat.name}</span>`;
+            div.innerHTML = `<svg viewBox="0 0 24 24">${cat.svg}</svg><span>${cat.name}</span>`;
             div.onclick = () => { selectedCategory = cat.name; renderCategoryGrid(); closeCalc(); };
             grid.appendChild(div);
         });
@@ -1655,12 +1653,13 @@
         const p = new URLSearchParams(window.location.search);
         if (p.get('action') === 'add') {
             const amount = parseFloat(p.get('amount')), note = p.get('note') || '', type = p.get('type') || 'expense', acc = p.get('acc') || 'cash', cat = p.get('category') || '其他';
-            const validAcc = accKeys.includes(acc) ? acc : 'cash';
+            const validAcc = normalizeAccKey(acc);
+            const validCat = normalizeCategoryName(cat, type);
             if (amount) {
-                db.transactions.push({ id: Date.now(), timestamp: Date.now(), type, amount, category: type === 'transfer' ? '轉帳' : cat, note, singleAcc: validAcc });
+                db.transactions.push({ id: Date.now(), timestamp: Date.now(), type, amount, category: validCat, note, singleAcc: validAcc });
                 saveDB(); window.history.replaceState(null, '', window.location.pathname);
-                const curPrefix = isMyrAcc(validAcc) ? 'RM ' : '$';
-                setTimeout(() => { showAlert(`✅ 捷徑記帳成功：${cat} ${curPrefix}${amount}`); renderApp(); }, 500);
+                const curPrefix = isMyrAcc(validAcc) ? 'RM' : '$';
+                setTimeout(() => { showAlert(`✅ 捷徑記帳成功：${validCat} ${curPrefix}${amount}`); renderApp(); }, 500);
             }
         }
     }
@@ -1743,13 +1742,15 @@
         document.getElementById('modal-title').style.display = 'block';
         document.getElementById('btn-save-tx').innerText = '儲存修改';
         txModalDate = new Date(tx.timestamp); formatTxDate();
-        selectedCategory = tx.category || (tx.type === 'income' ? '生活費' : '吃');
+        selectedCategory = normalizeCategoryName(tx.category, tx.type);
         setTxType(tx.type);
         if (tx.type === 'transfer') {
-            selectOption('tx-from-acc-wrapper', tx.fromAcc, accNames[tx.fromAcc], updateTxCurrencyLabel);
-            selectOption('tx-to-acc-wrapper', tx.toAcc, accNames[tx.toAcc], updateTxCurrencyLabel);
+            const fAcc = normalizeAccKey(tx.fromAcc);
+            const tAcc = normalizeAccKey(tx.toAcc);
+            selectOption('tx-from-acc-wrapper', fAcc, accNames[fAcc], updateTxCurrencyLabel);
+            selectOption('tx-to-acc-wrapper', tAcc, accNames[tAcc], updateTxCurrencyLabel);
         } else {
-            document.getElementById('tx-single-acc').value = tx.singleAcc;
+            document.getElementById('tx-single-acc').value = normalizeAccKey(tx.singleAcc);
             renderAccountGrid();
         }
         document.getElementById('tx-amount').value = tx.amount;
@@ -1804,7 +1805,7 @@
 
     function updateChart(balObj) {
         const ctx = document.getElementById('myChart'), isDark = document.body.classList.contains('dark-mode');
-        // 5 帳戶全部換算成 TWD 繪製比例與加總淨資產
+        // 5 帳戶全部換算成 TWD 繪製圓餅圖比例與加總淨累積資產
         const twdVals = accKeys.map(k => Math.round(toTwdAmount(balObj[k], k)));
         const sum = twdVals.reduce((a, b) => a + b, 0);
         const allZero = twdVals.every(v => v <= 0);
@@ -1838,8 +1839,8 @@
                                 label: c => {
                                     if (allZero) return ' 0';
                                     const k = accKeys[c.dataIndex];
-                                    if (isMyrAcc(k)) return ` RM ${balObj[k].toLocaleString()} (≈ NT$ ${twdVals[c.dataIndex].toLocaleString()})`;
-                                    return ` NT$ ${balObj[k].toLocaleString()}`;
+                                    if (isMyrAcc(k)) return ` RM${Number(balObj[k].toFixed(2)).toLocaleString()} (≈ NT$ ${twdVals[c.dataIndex].toLocaleString()})`;
+                                    return ` NT$ ${Math.round(balObj[k]).toLocaleString()}`;
                                 }
                             }
                         }
@@ -1848,16 +1849,24 @@
             });
         }
 
+        // 首頁圖例：馬銀行與儲蓄預設顯示 RMxxxx，點一下切換成台幣
         const leg = document.getElementById('pie-legend');
         leg.innerHTML = '';
         accKeys.forEach((k, i) => {
-            const rawVal = balObj[k];
             const isMyr = isMyrAcc(k);
-            const mainStr = isMyr ? `RM ${rawVal.toLocaleString()}` : rawVal.toLocaleString();
-            const subHtml = isMyr ? `<span class="legend-sub-twd">≈ NT$ ${twdVals[i].toLocaleString()}</span>` : '';
-            leg.innerHTML += `<div class="legend-item">
+            let mainStr = '';
+            if (isMyr) {
+                mainStr = showHomeMyrAsTwd
+                    ? twdVals[i].toLocaleString()
+                    : `RM${Number(balObj[k].toFixed(2)).toLocaleString()}`;
+            } else {
+                mainStr = Math.round(balObj[k]).toLocaleString();
+            }
+            const clickAttr = isMyr ? 'onclick="toggleHomeMyrCurrency()"' : '';
+            const clsAttr = isMyr ? 'legend-item clickable' : 'legend-item';
+            leg.innerHTML += `<div class="${clsAttr}" ${clickAttr}>
                 <div class="legend-left"><span class="legend-color" style="background:${accColors[i]}"></span><span>${accNames[k]}</span></div>
-                <div class="legend-right"><span style="font-size:15px;">${mainStr}</span>${subHtml}</div>
+                <div class="legend-right"><span style="font-size:15px;">${mainStr}</span></div>
             </div>`;
         });
     }
@@ -1964,26 +1973,25 @@
         let filteredTx = db.transactions.filter(tx => tx.timestamp <= cutoffMs);
         filteredTx.sort((a, b) => a.timestamp - b.timestamp || a.id - b.id).forEach(tx => {
             if (tx.type === 'adjust') {
-                if (bal[tx.singleAcc] === undefined) bal[tx.singleAcc] = 0;
-                if (tx.prevAmount != null) bal[tx.singleAcc] += (tx.amount - tx.prevAmount);
-                else bal[tx.singleAcc] = tx.amount;
+                const acc = normalizeAccKey(tx.singleAcc);
+                if (tx.prevAmount != null) bal[acc] += (tx.amount - tx.prevAmount);
+                else bal[acc] = tx.amount;
             } else if (tx.type === 'expense') {
-                if (bal[tx.singleAcc] === undefined) bal[tx.singleAcc] = 0;
-                bal[tx.singleAcc] -= tx.amount;
+                const acc = normalizeAccKey(tx.singleAcc);
+                bal[acc] -= tx.amount;
             } else if (tx.type === 'income') {
-                if (bal[tx.singleAcc] === undefined) bal[tx.singleAcc] = 0;
-                bal[tx.singleAcc] += tx.amount;
+                const acc = normalizeAccKey(tx.singleAcc);
+                bal[acc] += tx.amount;
             } else if (tx.type === 'transfer') {
-                if (bal[tx.fromAcc] === undefined) bal[tx.fromAcc] = 0;
-                if (bal[tx.toAcc] === undefined) bal[tx.toAcc] = 0;
-                bal[tx.fromAcc] -= tx.amount;
-                // 跨幣別轉帳（例如 MYR 轉 TWD 或 TWD 轉 MYR）依匯率自動換算入帳
-                const fCur = accCurrencies[tx.fromAcc] || 'TWD';
-                const tCur = accCurrencies[tx.toAcc] || 'TWD';
+                const fAcc = normalizeAccKey(tx.fromAcc);
+                const tAcc = normalizeAccKey(tx.toAcc);
+                bal[fAcc] -= tx.amount;
+                const fCur = accCurrencies[fAcc] || 'TWD';
+                const tCur = accCurrencies[tAcc] || 'TWD';
                 let credited = tx.amount;
                 if (fCur === 'MYR' && tCur === 'TWD') credited = Math.round(tx.amount * myrToTwdRate * 100) / 100;
                 else if (fCur === 'TWD' && tCur === 'MYR') credited = Math.round((tx.amount / myrToTwdRate) * 100) / 100;
-                bal[tx.toAcc] += credited;
+                bal[tAcc] += credited;
             }
         });
         return { bal, filteredTx };
@@ -1991,34 +1999,35 @@
 
     function generateTxHTML(tx, hideDate = false, allowSelect = false) {
         let amountText = '', subTwdText = '', accText = '';
-        const isMyr = tx.type === 'transfer' ? isMyrAcc(tx.fromAcc) : isMyrAcc(tx.singleAcc);
-        const curPrefix = isMyr ? 'RM ' : '';
+        const sAcc = normalizeAccKey(tx.singleAcc);
+        const fAcc = normalizeAccKey(tx.fromAcc);
+        const tAcc = normalizeAccKey(tx.toAcc);
+        const isMyr = tx.type === 'transfer' ? isMyrAcc(fAcc) : isMyrAcc(sAcc);
+        const curPrefix = isMyr ? 'RM' : '';
         const twdApprox = Math.round(getTxTwdAmount(tx));
 
         if (tx.type === 'expense') {
             amountText = `- ${curPrefix}${tx.amount.toLocaleString()}`;
-            accText = `從 ${accNames[tx.singleAcc] || tx.singleAcc} 扣款`;
+            accText = `從 ${accNames[sAcc]} 扣款`;
             if (isMyr) subTwdText = `≈ -NT$ ${twdApprox.toLocaleString()}`;
         } else if (tx.type === 'income') {
             amountText = `+ ${curPrefix}${tx.amount.toLocaleString()}`;
-            accText = `存入 ${accNames[tx.singleAcc] || tx.singleAcc}`;
+            accText = `存入 ${accNames[sAcc]}`;
             if (isMyr) subTwdText = `≈ +NT$ ${twdApprox.toLocaleString()}`;
         } else if (tx.type === 'transfer') {
             amountText = `${curPrefix}${tx.amount.toLocaleString()}`;
-            accText = `${accNames[tx.fromAcc] || tx.fromAcc} -> ${accNames[tx.toAcc] || tx.toAcc}`;
-            const fCur = accCurrencies[tx.fromAcc] || 'TWD';
-            const tCur = accCurrencies[tx.toAcc] || 'TWD';
+            accText = `${accNames[fAcc]} -> ${accNames[tAcc]}`;
+            const fCur = accCurrencies[fAcc] || 'TWD';
+            const tCur = accCurrencies[tAcc] || 'TWD';
             if (fCur === 'MYR' && tCur === 'TWD') subTwdText = `入帳 NT$ ${Math.round(tx.amount * myrToTwdRate).toLocaleString()}`;
-            else if (fCur === 'TWD' && tCur === 'MYR') subTwdText = `入帳 RM ${(tx.amount / myrToTwdRate).toFixed(2)}`;
+            else if (fCur === 'TWD' && tCur === 'MYR') subTwdText = `入帳 RM${(tx.amount / myrToTwdRate).toFixed(2)}`;
         }
 
         const d = new Date(tx.timestamp);
         const mdStr = `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
         const catName = tx.type === 'transfer' ? '轉帳' : (tx.category || '其他');
         const titleText = hideDate ? catName : `${mdStr} | ${catName}`;
-        const iconHtml = tx.type === 'transfer'
-            ? '<svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>'
-            : getCategoryObj(catName, tx.type).emoji;
+        const iconHtml = `<svg viewBox="0 0 24 24">${getCategorySvg(catName, tx.type)}</svg>`;
         const notePart = tx.note ? `${tx.note} | ` : '';
         const isSelMode = allowSelect && partialSelectMode;
         const isChecked = isSelMode && selectedPartialIds.has(tx.id);
@@ -2132,13 +2141,13 @@
         updateChart(bal);
 
         // 更新設置頁 5 個帳戶卡片
-        document.getElementById('acc-post-val').innerText = bal.post.toLocaleString();
-        document.getElementById('acc-cash-val').innerText = bal.cash.toLocaleString();
-        document.getElementById('acc-maybank-val').innerText = `RM ${bal.maybank.toLocaleString()}`;
+        document.getElementById('acc-post-val').innerText = Math.round(bal.post).toLocaleString();
+        document.getElementById('acc-cash-val').innerText = Math.round(bal.cash).toLocaleString();
+        document.getElementById('acc-maybank-val').innerText = `RM${Number(bal.maybank.toFixed(2)).toLocaleString()}`;
         document.getElementById('acc-maybank-twd').innerText = `≈ NT$ ${Math.round(toTwdAmount(bal.maybank, 'maybank')).toLocaleString()}`;
-        document.getElementById('acc-saving-val').innerText = `RM ${bal.saving.toLocaleString()}`;
+        document.getElementById('acc-saving-val').innerText = `RM${Number(bal.saving.toFixed(2)).toLocaleString()}`;
         document.getElementById('acc-saving-twd').innerText = `≈ NT$ ${Math.round(toTwdAmount(bal.saving, 'saving')).toLocaleString()}`;
-        document.getElementById('acc-easycard-val').innerText = bal.easycard.toLocaleString();
+        document.getElementById('acc-easycard-val').innerText = Math.round(bal.easycard).toLocaleString();
 
         renderDetailsPage();
 
@@ -2191,7 +2200,9 @@
         const amount = parseFloat(evaluateCalcExpr(document.getElementById('tx-amount').value));
         const note = document.getElementById('tx-note').value.trim();
         if (!amount || amount <= 0) { showAlert('請填寫正確的金額喔！'); return; }
-        const acc = document.getElementById('tx-single-acc').value, fAcc = document.getElementById('tx-from-acc').value, tAcc = document.getElementById('tx-to-acc').value;
+        const acc = normalizeAccKey(document.getElementById('tx-single-acc').value);
+        const fAcc = normalizeAccKey(document.getElementById('tx-from-acc').value);
+        const tAcc = normalizeAccKey(document.getElementById('tx-to-acc').value);
         if (currentType === 'transfer' && fAcc === tAcc) { showAlert('轉出跟轉入不能是同一個帳戶！'); return; }
 
         const now = new Date();
@@ -2220,7 +2231,7 @@
         if (partialSelectMode) exitPartialSelectMode();
         editingTxId = null; document.getElementById('modal-title').style.display = 'none'; document.getElementById('btn-save-tx').innerText = '記錄';
         txModalDate = new Date(viewingDate); formatTxDate();
-        selectedCategory = '吃'; document.getElementById('tx-single-acc').value = 'cash'; renderAccountGrid();
+        selectedCategory = '早午晚餐'; document.getElementById('tx-single-acc').value = 'cash'; renderAccountGrid();
         const m = document.getElementById('add-modal'); m.style.display = 'flex'; setTimeout(() => m.classList.add('show'), 10);
         document.getElementById('tx-amount').value = ''; document.getElementById('tx-note').value = ''; closeCalc(); setTxType('expense'); trackModal(true);
     }
@@ -2236,8 +2247,9 @@
             groups.forEach(g => {
                 const d = new Date(g.ts), ds = `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
                 let lines = g.txs.map(tx => {
-                    const name = accNames[tx.singleAcc] || tx.singleAcc;
-                    const pfx = isMyrAcc(tx.singleAcc) ? 'RM ' : '';
+                    const acc = normalizeAccKey(tx.singleAcc);
+                    const name = accNames[acc];
+                    const pfx = isMyrAcc(acc) ? 'RM' : '';
                     return (tx.prevAmount != null && tx.prevAmount !== tx.amount)
                         ? `${name}：${pfx}${tx.prevAmount.toLocaleString()} -> ${pfx}${tx.amount.toLocaleString()}`
                         : `${name}：${pfx}${tx.amount.toLocaleString()}`;
@@ -2253,8 +2265,8 @@
         const { bal } = calculateCurrentBalances(getCutoffEndMs());
         document.getElementById('init-post').value = bal.post;
         document.getElementById('init-cash').value = bal.cash;
-        document.getElementById('init-maybank').value = bal.maybank;
-        document.getElementById('init-saving').value = bal.saving;
+        document.getElementById('init-maybank').value = parseFloat(bal.maybank.toFixed(2));
+        document.getElementById('init-saving').value = parseFloat(bal.saving.toFixed(2));
         document.getElementById('init-easycard').value = bal.easycard;
         const m = document.getElementById('balance-modal'); m.style.display = 'flex'; setTimeout(() => m.classList.add('show'), 10); trackModal(true);
     }
@@ -2269,8 +2281,8 @@
         const ts = new Date(viewingDate.getFullYear(), viewingDate.getMonth(), viewingDate.getDate(), 12, 0, 0).getTime();
         db.transactions.push({ id: ts, timestamp: ts, type: 'adjust', singleAcc: 'post', prevAmount: prevBal.post, amount: nP, note: '系統校正' });
         db.transactions.push({ id: ts+1, timestamp: ts+1, type: 'adjust', singleAcc: 'cash', prevAmount: prevBal.cash, amount: nC, note: '系統校正' });
-        db.transactions.push({ id: ts+2, timestamp: ts+2, type: 'adjust', singleAcc: 'maybank', prevAmount: prevBal.maybank, amount: nM, note: '系統校正' });
-        db.transactions.push({ id: ts+3, timestamp: ts+3, type: 'adjust', singleAcc: 'saving', prevAmount: prevBal.saving, amount: nS, note: '系統校正' });
+        db.transactions.push({ id: ts+2, timestamp: ts+2, type: 'adjust', singleAcc: 'maybank', prevAmount: parseFloat(prevBal.maybank.toFixed(2)), amount: nM, note: '系統校正' });
+        db.transactions.push({ id: ts+3, timestamp: ts+3, type: 'adjust', singleAcc: 'saving', prevAmount: parseFloat(prevBal.saving.toFixed(2)), amount: nS, note: '系統校正' });
         db.transactions.push({ id: ts+4, timestamp: ts+4, type: 'adjust', singleAcc: 'easycard', prevAmount: prevBal.easycard, amount: nE, note: '系統校正' });
         saveDB(); closeBalanceModal(); formatViewingDate(); showAlert('餘額校正成功！', () => switchPage('home'));
     }
@@ -2278,9 +2290,17 @@
     function exportData() {
         const cleanTx = (db.transactions || []).map(tx => {
             const item = { id: tx.id, timestamp: tx.timestamp, type: tx.type, amount: tx.amount, note: tx.note || '' };
-            if (tx.type === 'adjust') { item.singleAcc = tx.singleAcc; if (tx.prevAmount != null) item.prevAmount = tx.prevAmount; }
-            else if (tx.type === 'transfer') { item.category = '轉帳'; item.fromAcc = tx.fromAcc; item.toAcc = tx.toAcc; }
-            else { item.category = tx.category || '其他'; item.singleAcc = tx.singleAcc; }
+            if (tx.type === 'adjust') {
+                item.singleAcc = normalizeAccKey(tx.singleAcc);
+                if (tx.prevAmount != null) item.prevAmount = tx.prevAmount;
+            } else if (tx.type === 'transfer') {
+                item.category = '轉帳';
+                item.fromAcc = normalizeAccKey(tx.fromAcc);
+                item.toAcc = normalizeAccKey(tx.toAcc);
+            } else {
+                item.category = normalizeCategoryName(tx.category, tx.type);
+                item.singleAcc = normalizeAccKey(tx.singleAcc);
+            }
             return item;
         });
         const url = URL.createObjectURL(new Blob([JSON.stringify({ transactions: cleanTx }, null, 2)], { type: 'application/json' }));
@@ -2298,10 +2318,7 @@
             catch (err) { e.target.value = ''; showAlert('檔案格式損毀，無法解析 JSON！'); return; }
             if (!parsed || !Array.isArray(parsed.transactions)) { e.target.value = ''; showAlert('檔案格式不正確喔！'); return; }
             db = {
-                transactions: parsed.transactions.map(tx => {
-                    if ((tx.type === 'expense' || tx.type === 'income') && !tx.category) tx.category = '其他';
-                    return tx;
-                })
+                transactions: parsed.transactions.map(normalizeTransaction)
             };
             saveDB(); viewingDate = new Date(); miniCalMonthDate = new Date(viewingDate.getFullYear(), viewingDate.getMonth(), 1); formatViewingDate(); e.target.value = '';
             try { renderApp(); showAlert('資料匯入成功！', () => switchPage('home')); }
@@ -2313,7 +2330,7 @@
 
     function toggleTheme() { document.body.classList.toggle('dark-mode'); updateThemeMeta(); localStorage.setItem('pure_money_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light'); renderApp(); }
     if (localStorage.getItem('pure_money_theme') === 'dark') document.body.classList.add('dark-mode');
-    updateThemeMeta(); formatViewingDate(); handleUrlParams(); renderApp(); fetchLiveFxRate(false);
+    updateThemeMeta(); formatViewingDate(); handleUrlParams(); renderApp(); fetchLiveFxRate();
 </script>
 </body>
 </html>
