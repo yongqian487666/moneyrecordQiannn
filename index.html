@@ -942,7 +942,7 @@
     let editingTxId = null, targetDeleteId = null, bubbleTimer = null;
     let viewingDate = new Date(), txModalDate = new Date(), calDate = new Date(), calendarTarget = 'main';
     let miniCalMonthDate = new Date(viewingDate.getFullYear(), viewingDate.getMonth(), 1);
-    let showHomeMyrAsTwd = false;
+    let showHomeMyrAsTwd = true;
 
     let isBalanceVisible = false;
     let latestTotalBalance = 0;
@@ -1856,12 +1856,12 @@
             const isMyr = isMyrAcc(k);
             let mainStr = '';
             if (isMyr) {
-                mainStr = showHomeMyrAsTwd
-                    ? twdVals[i].toLocaleString()
-                    : `RM${Number(balObj[k].toFixed(2)).toLocaleString()}`;
-            } else {
-                mainStr = Math.round(balObj[k]).toLocaleString();
-            }
+             mainStr = showHomeMyrAsTwd
+         ? twdVals[i].toLocaleString()
+         : `RM${Number(balObj[k].toFixed(2)).toLocaleString()}`;
+         } else {
+            mainStr = Math.round(balObj[k]).toLocaleString();
+          }
             const clickAttr = isMyr ? 'onclick="toggleHomeMyrCurrency()"' : '';
             const clsAttr = isMyr ? 'legend-item clickable' : 'legend-item';
             leg.innerHTML += `<div class="${clsAttr}" ${clickAttr}>
