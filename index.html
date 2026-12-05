@@ -86,6 +86,9 @@
         .header-calc-btn:active { transform: scale(0.92); }
         .header-calc-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
+        .modal-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .modal-title-row h3 { font-weight: bold; color: var(--text-main); margin: 0; }
+
         .date-selector { display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1.5px solid var(--card-border); padding: 6px 11px; border-radius: 999px; box-shadow: var(--card-shadow); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); flex-shrink: 0; }
         .date-btn { color: var(--accent); font-size: 17px; background: none; border: none; font-weight: bold; cursor: pointer; padding: 0 3px; }
         .date-display { color: var(--text-main); font-size: 15px; font-weight: bold; cursor: pointer; letter-spacing: 0.6px; }
@@ -214,7 +217,6 @@
         .chart-toggle-btn:active { transform: scale(0.95); }
         .chart-toggle-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-        /* 比例模式類別佔比清單 */
         .ratio-cat-list { display: none; flex-direction: column; gap: 8px; margin-top: 14px; }
         .ratio-cat-list.show { display: flex; }
         .ratio-cat-row { background: rgba(255, 255, 255, 0.72); border: 1.5px solid var(--card-border); border-radius: 14px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: transform 0.12s, border-color 0.2s; }
@@ -863,7 +865,24 @@
 <div class="modal" id="balance-modal">
     <div class="modal-content">
         <div class="modal-body">
-            <h3 style="margin-bottom: 12px; font-weight: bold;">修改帳戶餘額</h3>
+            <div class="modal-title-row">
+                <h3>修改帳戶餘額</h3>
+                <button type="button" class="header-calc-btn" onclick="openIphoneCalc()" aria-label="計算機">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="4" y="2" width="16" height="20" rx="2.5"/>
+                        <line x1="8" y1="6.5" x2="16" y2="6.5"/>
+                        <circle cx="8" cy="11" r="0.8" fill="currentColor"/>
+                        <circle cx="12" cy="11" r="0.8" fill="currentColor"/>
+                        <circle cx="16" cy="11" r="0.8" fill="currentColor"/>
+                        <circle cx="8" cy="14.5" r="0.8" fill="currentColor"/>
+                        <circle cx="12" cy="14.5" r="0.8" fill="currentColor"/>
+                        <circle cx="16" cy="14.5" r="0.8" fill="currentColor"/>
+                        <circle cx="8" cy="18" r="0.8" fill="currentColor"/>
+                        <circle cx="12" cy="18" r="0.8" fill="currentColor"/>
+                        <circle cx="16" cy="18" r="0.8" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
             <p style="font-size: 13px; color: var(--text-light); margin-bottom: 16px;">請輸入各帳戶「目前」的實際餘額（注意幣別），系統會自動產生校正紀錄對齊金額。</p>
             <div class="form-group"><label>郵局 (TWD)</label><input type="number" id="init-post" inputmode="decimal"></div>
             <div class="form-group"><label>現金 (TWD)</label><input type="number" id="init-cash" inputmode="decimal"></div>
@@ -904,14 +923,12 @@
 <script>
     Chart.register(ChartDataLabels);
 
-    // 5 個帳戶設定：郵局、現金、馬銀行(MYR)、儲蓄(MYR)、悠游卡
     const accKeys = ['post', 'cash', 'maybank', 'saving', 'easycard'];
     const accNames = { post: '郵局', cash: '現金', maybank: '馬銀行', saving: '儲蓄', easycard: '悠游卡' };
     const accCurrencies = { post: 'TWD', cash: 'TWD', maybank: 'MYR', saving: 'MYR', easycard: 'TWD' };
     const accColors = ['#7bcaf5', '#ffb6c1', '#f39c12', '#2ecc71', '#b8c0ff'];
     const weekDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
-    // 你的專屬支出與收入類別
     const expenseCategories = [
         { name: '早午晚餐', color: '#e65c72', svg: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
         { name: '自煮', color: '#f3b749', svg: '<path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/>' },
@@ -932,7 +949,6 @@
     ];
     const transferIconSvg = '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>';
 
-    // 匯率狀態 (每次開啟自動更新，離線沿用快取)
     let myrToTwdRate = parseFloat(localStorage.getItem('pure_money_fx_myr_twd')) || parseFloat(localStorage.getItem('pure_money_fx')) || 7.2;
 
     let selectedCategory = '早午晚餐', currentType = 'expense', currentPage = 'home';
@@ -954,7 +970,6 @@
     let activeCatModalCategory = null;
     let activeCatModalFlowType = 'expense';
 
-    // 帳戶與類別相容標準化（確保匯入舊資料時馬銀行/儲蓄數字與你的類別完全正確）
     function normalizeAccKey(acc) {
         if (acc === 'savings') return 'saving';
         return accKeys.includes(acc) ? acc : 'cash';
@@ -982,7 +997,6 @@
         if (tx.fromAcc) tx.fromAcc = normalizeAccKey(tx.fromAcc);
         if (tx.toAcc) tx.toAcc = normalizeAccKey(tx.toAcc);
 
-        // 關鍵修正：若匯入的資料來自舊版（amount 存的是台幣，originalMyr 才是實際馬幣），將馬幣帳戶的 amount 還原為實際 MYR
         if (tx.type === 'adjust') {
             if (isMyrAcc(tx.singleAcc)) {
                 if (tx.originalMyr != null) tx.amount = Number(tx.originalMyr);
@@ -1011,7 +1025,6 @@
         transactions: Array.isArray(rawDb.transactions) ? rawDb.transactions.map(normalizeTransaction) : []
     };
 
-    // 1. 左上角依時間自動顯示早安 / 午安 / 晚安
     function updateGreetingByTime() {
         const h = new Date().getHours();
         let text = '午安';
@@ -1022,7 +1035,6 @@
         if (el) el.innerText = text;
     }
 
-    // 匯率換算與每次開啟自動更新
     function isMyrAcc(accKey) {
         return accCurrencies[accKey] === 'MYR';
     }
@@ -1805,7 +1817,6 @@
 
     function updateChart(balObj) {
         const ctx = document.getElementById('myChart'), isDark = document.body.classList.contains('dark-mode');
-        // 5 帳戶全部換算成 TWD 繪製圓餅圖比例與加總淨累積資產
         const twdVals = accKeys.map(k => Math.round(toTwdAmount(balObj[k], k)));
         const sum = twdVals.reduce((a, b) => a + b, 0);
         const allZero = twdVals.every(v => v <= 0);
@@ -1849,24 +1860,23 @@
             });
         }
 
-        // 首頁圖例：馬銀行與儲蓄預設顯示 RMxxxx，點一下切換成台幣
         const leg = document.getElementById('pie-legend');
         leg.innerHTML = '';
         accKeys.forEach((k, i) => {
             const isMyr = isMyrAcc(k);
             let mainStr = '';
             if (isMyr) {
-             mainStr = showHomeMyrAsTwd
-         ? twdVals[i].toLocaleString()
-         : `RM${Number(balObj[k].toFixed(2)).toLocaleString()}`;
-         } else {
-            mainStr = Math.round(balObj[k]).toLocaleString();
-          }
+                mainStr = showHomeMyrAsTwd
+                    ? `NT$ ${twdVals[i].toLocaleString()}`
+                    : `RM ${Number(balObj[k].toFixed(2)).toLocaleString()}`;
+            } else {
+                mainStr = `NT$ ${Math.round(balObj[k]).toLocaleString()}`;
+            }
             const clickAttr = isMyr ? 'onclick="toggleHomeMyrCurrency()"' : '';
             const clsAttr = isMyr ? 'legend-item clickable' : 'legend-item';
             leg.innerHTML += `<div class="${clsAttr}" ${clickAttr}>
                 <div class="legend-left"><span class="legend-color" style="background:${accColors[i]}"></span><span>${accNames[k]}</span></div>
-                <div class="legend-right"><span style="font-size:15px;">${mainStr}</span></div>
+                <div class="legend-right"><span style="font-size:14px;">${mainStr}</span></div>
             </div>`;
         });
     }
@@ -2140,7 +2150,6 @@
         const { bal } = calculateCurrentBalances(cutoffMs);
         updateChart(bal);
 
-        // 更新設置頁 5 個帳戶卡片
         document.getElementById('acc-post-val').innerText = Math.round(bal.post).toLocaleString();
         document.getElementById('acc-cash-val').innerText = Math.round(bal.cash).toLocaleString();
         document.getElementById('acc-maybank-val').innerText = `RM${Number(bal.maybank.toFixed(2)).toLocaleString()}`;
