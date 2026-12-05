@@ -1870,7 +1870,7 @@
                     ? `${twdVals[i].toLocaleString()}`
                     : `RM ${Number(balObj[k].toFixed(2)).toLocaleString()}`;
             } else {
-                mainStr = `NT$ ${Math.round(balObj[k]).toLocaleString()}`;
+                mainStr = `${Math.round(balObj[k]).toLocaleString()}`;
             }
             const clickAttr = isMyr ? 'onclick="toggleHomeMyrCurrency()"' : '';
             const clsAttr = isMyr ? 'legend-item clickable' : 'legend-item';
